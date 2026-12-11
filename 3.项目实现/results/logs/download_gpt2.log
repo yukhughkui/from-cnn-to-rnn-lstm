@@ -1,0 +1,154 @@
+﻿python.exe : 
+所在位置 行:15 字符: 1857
++ ... WARNING="1"; & "D:\DeepStudy\Anaconda\envs\torch_env\python.exe" -c "
++                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]
+Fetching 7 files:  14%|█▍        | 1/7 [00:00<00:01,  5.23it/s]Error while downloading from https://huggingface.co/gpt2
+/resolve/607a30d783dfa663caf39e06633721c8d4cfcd7e/model.safetensors: The read operation timed out
+Trying to resume download...
+Error while downloading from https://huggingface.co/gpt2/resolve/607a30d783dfa663caf39e06633721c8d4cfcd7e/model.safeten
+sors: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1019)
+Trying to resume download...
+Error while downloading from https://huggingface.co/gpt2/resolve/607a30d783dfa663caf39e06633721c8d4cfcd7e/model.safeten
+sors: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1019)
+Trying to resume download...
+Error while downloading from https://huggingface.co/gpt2/resolve/607a30d783dfa663caf39e06633721c8d4cfcd7e/model.safeten
+sors: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1019)
+Trying to resume download...
+Error while downloading from https://huggingface.co/gpt2/resolve/607a30d783dfa663caf39e06633721c8d4cfcd7e/model.safeten
+sors: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1019)
+Trying to resume download...
+Error while downloading from https://huggingface.co/gpt2/resolve/607a30d783dfa663caf39e06633721c8d4cfcd7e/model.safeten
+sors: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1019)
+Max retries exceeded.
+
+Fetching 7 files:  86%|████████▌ | 6/7 [04:31<00:45, 45.31s/it]
+Traceback (most recent call last):
+  File "D:\DeepStudy\Anaconda\envs\torch_env\lib\site-packages\httpx2\_transports\default.py", line 98, in map_httpcore
+_exceptions
+    yield
+  File "D:\DeepStudy\Anaconda\envs\torch_env\lib\site-packages\httpx2\_transports\default.py", line 245, in handle_requ
+est
+    resp = self._pool.handle_request(req)
+  File "D:\DeepStudy\Anaconda\envs\torch_env\lib\site-packages\httpcore2\_sync\connection_pool.py", line 242, in handle
+_request
+    raise exc from None
+  File "D:\DeepStudy\Anaconda\envs\torch_env\lib\site-packages\httpcore2\_sync\connection_pool.py", line 224, in handle
+_request
+    response = connection.handle_request(pool_request.request)
+  File "D:\DeepStudy\Anaconda\envs\torch_env\lib\site-packages\httpcore2\_sync\http_proxy.py", line 306, in handle_requ
+est
+    stream = stream.start_tls(**kwargs)
+  File "D:\DeepStudy\Anaconda\envs\torch_env\lib\site-packages\httpcore2\_sync\http11.py", line 354, in start_tls
+    return self._stream.start_tls(ssl_context, server_hostname, timeout)
+  File "D:\DeepStudy\Anaconda\envs\torch_env\lib\site-packages\httpcore2\_backends\sync.py", line 154, in start_tls
+    with map_exceptions(exc_map):
+  File "D:\DeepStudy\Anaconda\envs\torch_env\lib\contextlib.py", line 153, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "D:\DeepStudy\Anaconda\envs\torch_env\lib\site-packages\httpcore2\_exceptions.py", line 17, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore2.ConnectError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1019)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+  File "D:\DeepStudy\Anaconda\envs\torch_env\lib\site-packages\huggingface_hub\utils\_validators.py", line 89, in _inne
+r_fn
+    return fn(*args, **kwargs)
+  File "D:\DeepStudy\Anaconda\envs\torch_env\lib\site-packages\huggingface_hub\utils\_http.py", line 277, in _inner
+    return fn(*args, **kwargs)
+  File "D:\DeepStudy\Anaconda\envs\torch_env\lib\site-packages\huggingface_hub\_snapshot_download.py", line 547, in sna
+pshot_download
+    hf_thread_map(
+  File "D:\DeepStudy\Anaconda\envs\torch_env\lib\site-packages\huggingface_hub\utils\tqdm.py", line 441, in hf_thread_m
+ap
+    results[future_to_index[future]] = future.result()
+  File "D:\DeepStudy\Anaconda\envs\torch_env\lib\concurrent\futures\_base.py", line 451, in result
+    return self.__get_result()
+  File "D:\DeepStudy\Anaconda\envs\torch_env\lib\concurrent\futures\_base.py", line 403, in __get_result
+    raise self._exception
+  File "D:\DeepStudy\Anaconda\envs\torch_env\lib\concurrent\futures\thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "D:\DeepStudy\Anaconda\envs\torch_env\lib\site-packages\huggingface_hub\_snapshot_download.py", line 527, in _in
+ner_hf_hub_download
+    hf_hub_download(  # type: ignore
+  File "D:\DeepStudy\Anaconda\envs\torch_env\lib\site-packages\huggingface_hub\utils\_validators.py", line 89, in _inne
+r_fn
+    return fn(*args, **kwargs)
+  File "D:\DeepStudy\Anaconda\envs\torch_env\lib\site-packages\huggingface_hub\utils\_http.py", line 277, in _inner
+    return fn(*args, **kwargs)
+  File "D:\DeepStudy\Anaconda\envs\torch_env\lib\site-packages\huggingface_hub\file_download.py", line 1039, in hf_hub_
+download
+    return _hf_hub_download_to_local_dir(
+  File "D:\DeepStudy\Anaconda\envs\torch_env\lib\site-packages\huggingface_hub\file_download.py", line 1538, in _hf_hub
+_download_to_local_dir
+    _download_to_tmp_and_move(
+  File "D:\DeepStudy\Anaconda\envs\torch_env\lib\site-packages\huggingface_hub\file_download.py", line 2075, in _downlo
+ad_to_tmp_and_move
+    http_get(
+  File "D:\DeepStudy\Anaconda\envs\torch_env\lib\site-packages\huggingface_hub\utils\_validators.py", line 89, in _inne
+r_fn
+    return fn(*args, **kwargs)
+  File "D:\DeepStudy\Anaconda\envs\torch_env\lib\site-packages\huggingface_hub\file_download.py", line 476, in http_get
+    return http_get(
+  File "D:\DeepStudy\Anaconda\envs\torch_env\lib\site-packages\huggingface_hub\utils\_validators.py", line 89, in _inne
+r_fn
+    return fn(*args, **kwargs)
+  File "D:\DeepStudy\Anaconda\envs\torch_env\lib\site-packages\huggingface_hub\file_download.py", line 476, in http_get
+    return http_get(
+  File "D:\DeepStudy\Anaconda\envs\torch_env\lib\site-packages\huggingface_hub\utils\_validators.py", line 89, in _inne
+r_fn
+    return fn(*args, **kwargs)
+  File "D:\DeepStudy\Anaconda\envs\torch_env\lib\site-packages\huggingface_hub\file_download.py", line 476, in http_get
+    return http_get(
+  File "D:\DeepStudy\Anaconda\envs\torch_env\lib\site-packages\huggingface_hub\utils\_validators.py", line 89, in _inne
+r_fn
+    return fn(*args, **kwargs)
+  File "D:\DeepStudy\Anaconda\envs\torch_env\lib\site-packages\huggingface_hub\file_download.py", line 476, in http_get
+    return http_get(
+  File "D:\DeepStudy\Anaconda\envs\torch_env\lib\site-packages\huggingface_hub\utils\_validators.py", line 89, in _inne
+r_fn
+    return fn(*args, **kwargs)
+  File "D:\DeepStudy\Anaconda\envs\torch_env\lib\site-packages\huggingface_hub\file_download.py", line 476, in http_get
+    return http_get(
+  File "D:\DeepStudy\Anaconda\envs\torch_env\lib\site-packages\huggingface_hub\utils\_validators.py", line 89, in _inne
+r_fn
+    return fn(*args, **kwargs)
+  File "D:\DeepStudy\Anaconda\envs\torch_env\lib\site-packages\huggingface_hub\file_download.py", line 392, in http_get
+    response = stack.enter_context(
+  File "D:\DeepStudy\Anaconda\envs\torch_env\lib\contextlib.py", line 492, in enter_context
+    result = _cm_type.__enter__(cm)
+  File "D:\DeepStudy\Anaconda\envs\torch_env\lib\contextlib.py", line 135, in __enter__
+    return next(self.gen)
+  File "D:\DeepStudy\Anaconda\envs\torch_env\lib\site-packages\huggingface_hub\utils\_http.py", line 725, in http_strea
+m_backoff
+    yield from _http_backoff_base(
+  File "D:\DeepStudy\Anaconda\envs\torch_env\lib\site-packages\huggingface_hub\utils\_http.py", line 542, in _http_back
+off_base
+    with client.stream(method=method, url=url, **kwargs) as response:
+  File "D:\DeepStudy\Anaconda\envs\torch_env\lib\contextlib.py", line 135, in __enter__
+    return next(self.gen)
+  File "D:\DeepStudy\Anaconda\envs\torch_env\lib\site-packages\httpx2\_client.py", line 840, in stream
+    response = self.send(
+  File "D:\DeepStudy\Anaconda\envs\torch_env\lib\site-packages\httpx2\_client.py", line 980, in send
+    response = self._send_handling_auth(
+  File "D:\DeepStudy\Anaconda\envs\torch_env\lib\site-packages\httpx2\_client.py", line 1008, in _send_handling_auth
+    response = self._send_handling_redirects(
+  File "D:\DeepStudy\Anaconda\envs\torch_env\lib\site-packages\httpx2\_client.py", line 1043, in _send_handling_redirec
+ts
+    response = self._send_single_request(request)
+  File "D:\DeepStudy\Anaconda\envs\torch_env\lib\site-packages\httpx2\_client.py", line 1076, in _send_single_request
+    response = transport.handle_request(request)
+  File "D:\DeepStudy\Anaconda\envs\torch_env\lib\site-packages\httpx2\_transports\default.py", line 244, in handle_requ
+est
+    with map_httpcore_exceptions():
+  File "D:\DeepStudy\Anaconda\envs\torch_env\lib\contextlib.py", line 153, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "D:\DeepStudy\Anaconda\envs\torch_env\lib\site-packages\httpx2\_transports\default.py", line 115, in map_httpcor
+e_exceptions
+    raise mapped_exc(message) from exc
+httpx2.ConnectError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1019)

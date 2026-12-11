@@ -1,0 +1,86 @@
+"""字符级循环神经网络语言模型: Embedding -> N 层 LSTM -> Dropout -> 全连接输出层。
+
+与安娜项目的 models.py 一致(N >= 2, 逐层堆叠而不是用 nn.LSTM 的 num_layers,
+以便在层间插入 dropout), 这里保持独立实现, 不跨项目 import。
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import List, Optional, Tuple
+
+import torch
+from torch import nn
+
+
+@dataclass
+class ModelConfig:
+    vocab_size: int
+    embed_dim: int = 256
+    hidden_size: int = 640
+    num_layers: int = 2
+    dropout: float = 0.2
+    rnn_type: str = "lstm"        # "lstm" | "gru"
+
+
+class CharRNN(nn.Module):
+    def __init__(self, cfg: ModelConfig):
+        super().__init__()
+        self.cfg = cfg
+        self.embed = nn.Embedding(cfg.vocab_size, cfg.embed_dim)
+        self.drop = nn.Dropout(cfg.dropout)
+
+        rnn_cls = nn.LSTM if cfg.rnn_type == "lstm" else nn.GRU
+        self.rnn_layers = nn.ModuleList()
+        for i in range(cfg.num_layers):
+            in_dim = cfg.embed_dim if i == 0 else cfg.hidden_size
+            self.rnn_layers.append(
+                rnn_cls(in_dim, cfg.hidden_size, num_layers=1, batch_first=True)
+            )
+        self.fc = nn.Linear(cfg.hidden_size, cfg.vocab_size)
+        self._init_weights()
+
+    def _init_weights(self) -> None:
+        nn.init.uniform_(self.embed.weight, -0.1, 0.1)
+        for layer in self.rnn_layers:
+            for name, param in layer.named_parameters():
+                if "weight_ih" in name:
+                    nn.init.xavier_uniform_(param)
+                elif "weight_hh" in name:
+                    nn.init.orthogonal_(param)
+                elif "bias" in name:
+                    nn.init.zeros_(param)
+                    n = param.size(0)
+                    param.data[n // 4 : n // 2].fill_(1.0)   # 遗忘门偏置 = 1
+        nn.init.zeros_(self.fc.bias)
+        nn.init.uniform_(self.fc.weight, -0.1, 0.1)
+
+    def forward(
+        self, x: torch.Tensor, hidden: Optional[List] = None
+    ) -> Tuple[torch.Tensor, List]:
+        """x: (B, T) token id -> logits (B, T, vocab), 新隐状态列表。"""
+        emb = self.drop(self.embed(x))
+        states = []
+        for i, layer in enumerate(self.rnn_layers):
+            h0 = None if hidden is None else hidden[i]
+            emb, h = layer(emb, h0)
+            if i < len(self.rnn_layers) - 1:
+                emb = self.drop(emb)
+            states.append(h)
+        logits = self.fc(self.drop(emb))
+        return logits, states
+
+    def init_hidden(self, batch_size: int, device: torch.device) -> List:
+        shape = (1, batch_size, self.cfg.hidden_size)
+        out: List = []
+        for _ in range(self.cfg.num_layers):
+            if self.cfg.rnn_type == "lstm":
+                out.append((torch.zeros(*shape, device=device),
+                            torch.zeros(*shape, device=device)))
+            else:
+                out.append(torch.zeros(*shape, device=device))
+        return out
+
+    @property
+    def num_parameters(self) -> int:
+        return sum(p.numel() for p in self.parameters() if p.requires_grad)

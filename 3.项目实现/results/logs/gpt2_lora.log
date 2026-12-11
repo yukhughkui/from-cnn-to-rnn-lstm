@@ -1,0 +1,46 @@
+﻿python.exe : 
+所在位置 行:15 字符: 1815
++ ... LE_XET="1"; & "D:\DeepStudy\Anaconda\envs\torch_env\python.exe" -u -m ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+Loading weights:   6%|▌         | 9/148 [00:00<00:01, 86.44it/s]
+Loading weights:  12%|█▏        | 18/148 [00:00<00:04, 29.36it/s]
+Loading weights: 100%|██████████| 148/148 [00:00<00:00, 265.51it/s]
+LoRA 注入 48 层, 可训练参数 1,179,648 (0.95% of GPT-2)
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (43086
+5 > 1024). Running this sequence through the model will result in indexing errors
+train blocks=841 val blocks=46 test blocks=45
+[transformers] `loss_type=None` was set in the config but it is unrecognized. Using the default loss: `ForCausalLMLoss`
+.
+  epoch 1 step 20 loss=3.4107 42s
+  epoch 1 step 40 loss=3.1798 110s
+[LoRA] epoch 1 train=3.3816 val=3.1561 val_bpc=1.118
+  epoch 2 step 60 loss=3.0902 141s
+  epoch 2 step 80 loss=3.1818 163s
+  epoch 2 step 100 loss=3.1959 185s
+[LoRA] epoch 2 train=3.2068 val=3.1086 val_bpc=1.101
+  epoch 3 step 120 loss=3.1945 216s
+  epoch 3 step 140 loss=3.0811 237s
+[LoRA] epoch 3 train=3.1412 val=3.0836 val_bpc=1.093
+  epoch 4 step 160 loss=3.0595 270s
+  epoch 4 step 180 loss=3.1734 305s
+  epoch 4 step 200 loss=3.1399 328s
+[LoRA] epoch 4 train=3.0935 val=3.0635 val_bpc=1.085
+  epoch 5 step 220 loss=2.9370 358s
+  epoch 5 step 240 loss=3.0662 381s
+  epoch 5 step 260 loss=3.0143 402s
+[LoRA] epoch 5 train=3.0491 val=3.0623 val_bpc=1.085
+  epoch 6 step 280 loss=2.8811 432s
+  epoch 6 step 300 loss=2.9682 452s
+[LoRA] epoch 6 train=3.0071 val=3.0562 val_bpc=1.083
+  epoch 7 step 320 loss=2.9702 483s
+  epoch 7 step 340 loss=3.0259 505s
+  epoch 7 step 360 loss=2.9329 528s
+[LoRA] epoch 7 train=2.9714 val=3.0558 val_bpc=1.083
+  epoch 8 step 380 loss=2.8738 561s
+  epoch 8 step 400 loss=2.9545 585s
+[LoRA] epoch 8 train=2.9373 val=3.0603 val_bpc=1.084
+test BPC: {"ce_nats_per_token": 3.201396592458089, "ppl_token": 24.56681607989033, "bpc": 1.105502274651788, "n_tokens": 22995, "n_chars": 96070}

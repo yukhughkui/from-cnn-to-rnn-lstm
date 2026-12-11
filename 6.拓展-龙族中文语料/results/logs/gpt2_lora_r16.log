@@ -1,0 +1,57 @@
+﻿python.exe : [transformers] Model config: bos_token_id must be `None` or an integer within the vocabulary (between 0 an
+d 21127), got 50256. This may result in unexpected behavior.
+所在位置 行:15 字符: 1786
++ ... M = 'dumb'; & "D:\DeepStudy\Anaconda\envs\torch_env\python.exe" -m sr ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([transformers] ...ected behavior.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[transformers] Model config: eos_token_id must be `None` or an integer within the vocabulary (between 0 and 21127), got
+ 50256. This may result in unexpected behavior.
+
+Loading weights:   0%|          | 0/149 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 149/149 [00:00<00:00, 24638.33it/s]
+[transformers] [1mGPT2LMHeadModel LOAD REPORT[0m from: D:\DeepStudy\Project2\longzu\models\gpt2-chinese-cluecorpussma
+ll
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+transformer.h.{0...11}.attn.masked_bias | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+D:\DeepStudy\Anaconda\envs\torch_env\lib\site-packages\peft\tuners\lora\layer.py:2760: UserWarning: fan_in_fan_out is s
+et to False but the target module is `Conv1D`. Setting fan_in_fan_out to True.
+  warnings.warn(
+[gpt2_lora_r16] lora_r16: trainable=2,359,296 / total=104,428,032
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (16162
+94 > 1024). Running this sequence through the model will result in indexing errors
+[gpt2_lora_r16] train chars=1,676,578 train tokens=1,616,294 tokens/char=0.964
+[gpt2_lora_r16] chunks=6313 steps/epoch=789
+[transformers] `loss_type=None` was set in the config but it is unrecognized. Using the default loss: `ForCausalLMLoss`
+.
+  step 500/3000 loss=3.1815 lr=7.74e-04 8,277 tok/s
+[gpt2_lora_r16] epoch 1 step 789 val_bpc=3.9452 ppl/token=16.85
+  saved -> checkpoints\gpt2_lora_r16
+  step 1000/3000 loss=3.0660 lr=6.54e-04 10,806 tok/s
+  step 1500/3000 loss=2.9703 lr=4.70e-04 11,573 tok/s
+[gpt2_lora_r16] epoch 2 step 1578 val_bpc=3.8923 ppl/token=16.22
+  saved -> checkpoints\gpt2_lora_r16
+  step 2000/3000 loss=2.8618 lr=2.78e-04 9,347 tok/s
+[gpt2_lora_r16] epoch 3 step 2367 val_bpc=3.8691 ppl/token=15.95
+  saved -> checkpoints\gpt2_lora_r16
+  step 2500/3000 loss=2.5957 lr=1.34e-04 9,037 tok/s
+  step 3000/3000 loss=2.8463 lr=8.00e-05 9,498 tok/s
+[gpt2_lora_r16] epoch 4 step 3000 val_bpc=3.8670 ppl/token=15.93
+  saved -> checkpoints\gpt2_lora_r16
+
+Loading weights:   0%|          | 0/149 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 149/149 [00:00<00:00, 17417.82it/s]
+[transformers] [1mGPT2LMHeadModel LOAD REPORT[0m from: D:\DeepStudy\Project2\longzu\models\gpt2-chinese-cluecorpussma
+ll
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+transformer.h.{0...11}.attn.masked_bias | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[gpt2_lora_r16] val_bpc=3.8670 test_bpc=3.8920 time=657s

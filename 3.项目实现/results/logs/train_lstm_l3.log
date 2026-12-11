@@ -1,0 +1,49 @@
+[lstm_l3] vocab=49 params=5,548,721 train_chunks=13684 val_chunks=760
+[lstm_l3] epoch 1 step 106 val_loss=2.9373 val_ppl=18.86 val_bpc=4.238
+[lstm_l3] epoch 2 step 212 val_loss=2.1785 val_ppl=8.83 val_bpc=3.143
+[lstm_l3] epoch 3 step 318 val_loss=1.8217 val_ppl=6.18 val_bpc=2.628
+[lstm_l3] epoch 4 step 424 val_loss=1.6091 val_ppl=5.00 val_bpc=2.321
+  step 500/3500 loss=1.6198 lr=1.94e-03 278,530 tok/s
+[lstm_l3] epoch 5 step 530 val_loss=1.4946 val_ppl=4.46 val_bpc=2.156
+[lstm_l3] epoch 6 step 636 val_loss=1.4184 val_ppl=4.13 val_bpc=2.046
+[lstm_l3] epoch 7 step 742 val_loss=1.3668 val_ppl=3.92 val_bpc=1.972
+[lstm_l3] epoch 8 step 848 val_loss=1.3286 val_ppl=3.78 val_bpc=1.917
+[lstm_l3] epoch 9 step 954 val_loss=1.3011 val_ppl=3.67 val_bpc=1.877
+  step 1000/3500 loss=1.3726 lr=1.71e-03 251,989 tok/s
+[lstm_l3] epoch 10 step 1060 val_loss=1.2776 val_ppl=3.59 val_bpc=1.843
+[lstm_l3] epoch 11 step 1166 val_loss=1.2612 val_ppl=3.53 val_bpc=1.820
+[lstm_l3] epoch 12 step 1272 val_loss=1.2443 val_ppl=3.47 val_bpc=1.795
+[lstm_l3] epoch 13 step 1378 val_loss=1.2324 val_ppl=3.43 val_bpc=1.778
+[lstm_l3] epoch 14 step 1484 val_loss=1.2209 val_ppl=3.39 val_bpc=1.761
+  step 1500/3500 loss=1.2827 lr=1.35e-03 262,234 tok/s
+[lstm_l3] epoch 15 step 1590 val_loss=1.2126 val_ppl=3.36 val_bpc=1.749
+[lstm_l3] epoch 16 step 1696 val_loss=1.2039 val_ppl=3.33 val_bpc=1.737
+[lstm_l3] epoch 17 step 1802 val_loss=1.1985 val_ppl=3.32 val_bpc=1.729
+[lstm_l3] epoch 18 step 1908 val_loss=1.1911 val_ppl=3.29 val_bpc=1.718
+  step 2000/3500 loss=1.2264 lr=9.37e-04 267,533 tok/s
+[lstm_l3] epoch 19 step 2014 val_loss=1.1851 val_ppl=3.27 val_bpc=1.710
+[lstm_l3] epoch 20 step 2120 val_loss=1.1801 val_ppl=3.25 val_bpc=1.702
+[lstm_l3] epoch 21 step 2226 val_loss=1.1778 val_ppl=3.25 val_bpc=1.699
+[lstm_l3] epoch 22 step 2332 val_loss=1.1724 val_ppl=3.23 val_bpc=1.691
+[lstm_l3] epoch 23 step 2438 val_loss=1.1697 val_ppl=3.22 val_bpc=1.687
+  step 2500/3500 loss=1.2105 lr=5.59e-04 270,601 tok/s
+[lstm_l3] epoch 24 step 2544 val_loss=1.1672 val_ppl=3.21 val_bpc=1.684
+[lstm_l3] epoch 25 step 2650 val_loss=1.1646 val_ppl=3.20 val_bpc=1.680
+[lstm_l3] epoch 26 step 2756 val_loss=1.1623 val_ppl=3.20 val_bpc=1.677
+[lstm_l3] epoch 27 step 2862 val_loss=1.1602 val_ppl=3.19 val_bpc=1.674
+[lstm_l3] epoch 28 step 2968 val_loss=1.1586 val_ppl=3.19 val_bpc=1.671
+  step 3000/3500 loss=1.2005 lr=2.95e-04 272,740 tok/s
+[lstm_l3] epoch 29 step 3074 val_loss=1.1571 val_ppl=3.18 val_bpc=1.669
+[lstm_l3] epoch 30 step 3180 val_loss=1.1555 val_ppl=3.18 val_bpc=1.667
+[lstm_l3] epoch 31 step 3286 val_loss=1.1542 val_ppl=3.17 val_bpc=1.665
+[lstm_l3] epoch 32 step 3392 val_loss=1.1537 val_ppl=3.17 val_bpc=1.664
+[lstm_l3] epoch 33 step 3498 val_loss=1.1526 val_ppl=3.17 val_bpc=1.663
+  step 3500/3500 loss=1.1897 lr=2.00e-04 274,334 tok/s
+[lstm_l3] epoch 34 step 3500 val_loss=1.1526 val_ppl=3.17 val_bpc=1.663
+[lstm_l3] test: {
+  "ce_nats_per_token": 1.202540367528012,
+  "ppl": 3.3285619621665927,
+  "bpc": 1.7348990247014544,
+  "n_tokens": 97280,
+  "n_chars": 97280
+}

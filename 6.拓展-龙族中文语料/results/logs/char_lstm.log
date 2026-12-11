@@ -1,0 +1,56 @@
+﻿[char_lstm] device=cuda vocab=4494 params=9,611,918 train_chunks=12996 val_chunks=722 device_speed...
+[char_lstm] epoch 1 step 135 val_loss=6.0498 val_ppl=424.04 val_bpc=8.728
+[char_lstm] epoch 2 step 270 val_loss=5.1448 val_ppl=171.53 val_bpc=7.422
+[char_lstm] epoch 3 step 405 val_loss=4.6578 val_ppl=105.41 val_bpc=6.720
+  step 500/5000 loss=4.5066 lr=1.98e-03 172,376 tok/s
+[char_lstm] epoch 4 step 540 val_loss=4.4146 val_ppl=82.65 val_bpc=6.369
+[char_lstm] epoch 5 step 675 val_loss=4.2589 val_ppl=70.73 val_bpc=6.144
+[char_lstm] epoch 6 step 810 val_loss=4.1533 val_ppl=63.64 val_bpc=5.992
+[char_lstm] epoch 7 step 945 val_loss=4.0693 val_ppl=58.51 val_bpc=5.871
+  step 1000/5000 loss=4.0708 lr=1.87e-03 172,142 tok/s
+[char_lstm] epoch 8 step 1080 val_loss=4.0098 val_ppl=55.14 val_bpc=5.785
+[char_lstm] epoch 9 step 1215 val_loss=3.9631 val_ppl=52.62 val_bpc=5.718
+[char_lstm] epoch 10 step 1350 val_loss=3.9204 val_ppl=50.42 val_bpc=5.656
+[char_lstm] epoch 11 step 1485 val_loss=3.8863 val_ppl=48.73 val_bpc=5.607
+  step 1500/5000 loss=3.7756 lr=1.68e-03 171,854 tok/s
+[char_lstm] epoch 12 step 1620 val_loss=3.8559 val_ppl=47.27 val_bpc=5.563
+[char_lstm] epoch 13 step 1755 val_loss=3.8331 val_ppl=46.20 val_bpc=5.530
+[char_lstm] epoch 14 step 1890 val_loss=3.8103 val_ppl=45.16 val_bpc=5.497
+  step 2000/5000 loss=3.6657 lr=1.43e-03 170,631 tok/s
+[char_lstm] epoch 15 step 2025 val_loss=3.7933 val_ppl=44.40 val_bpc=5.473
+[char_lstm] epoch 16 step 2160 val_loss=3.7784 val_ppl=43.75 val_bpc=5.451
+[char_lstm] epoch 17 step 2295 val_loss=3.7636 val_ppl=43.10 val_bpc=5.430
+[char_lstm] epoch 18 step 2430 val_loss=3.7506 val_ppl=42.55 val_bpc=5.411
+  step 2500/5000 loss=3.5885 lr=1.14e-03 170,879 tok/s
+[char_lstm] epoch 19 step 2565 val_loss=3.7411 val_ppl=42.14 val_bpc=5.397
+[char_lstm] epoch 20 step 2700 val_loss=3.7335 val_ppl=41.83 val_bpc=5.386
+[char_lstm] epoch 21 step 2835 val_loss=3.7244 val_ppl=41.45 val_bpc=5.373
+[char_lstm] epoch 22 step 2970 val_loss=3.7175 val_ppl=41.16 val_bpc=5.363
+  step 3000/5000 loss=3.5415 lr=8.56e-04 170,860 tok/s
+[char_lstm] epoch 23 step 3105 val_loss=3.7111 val_ppl=40.90 val_bpc=5.354
+[char_lstm] epoch 24 step 3240 val_loss=3.7061 val_ppl=40.69 val_bpc=5.347
+[char_lstm] epoch 25 step 3375 val_loss=3.7018 val_ppl=40.52 val_bpc=5.341
+  step 3500/5000 loss=3.4529 lr=5.93e-04 171,137 tok/s
+[char_lstm] epoch 26 step 3510 val_loss=3.6975 val_ppl=40.35 val_bpc=5.334
+[char_lstm] epoch 27 step 3645 val_loss=3.6938 val_ppl=40.20 val_bpc=5.329
+[char_lstm] epoch 28 step 3780 val_loss=3.6918 val_ppl=40.12 val_bpc=5.326
+[char_lstm] epoch 29 step 3915 val_loss=3.6894 val_ppl=40.02 val_bpc=5.323
+  step 4000/5000 loss=3.4746 lr=3.83e-04 171,056 tok/s
+[char_lstm] epoch 30 step 4050 val_loss=3.6865 val_ppl=39.90 val_bpc=5.318
+[char_lstm] epoch 31 step 4185 val_loss=3.6849 val_ppl=39.84 val_bpc=5.316
+[char_lstm] epoch 32 step 4320 val_loss=3.6824 val_ppl=39.74 val_bpc=5.313
+[char_lstm] epoch 33 step 4455 val_loss=3.6821 val_ppl=39.73 val_bpc=5.312
+  step 4500/5000 loss=3.4217 lr=2.47e-04 159,417 tok/s
+[char_lstm] epoch 34 step 4590 val_loss=3.6811 val_ppl=39.69 val_bpc=5.311
+[char_lstm] epoch 35 step 4725 val_loss=3.6805 val_ppl=39.67 val_bpc=5.310
+[char_lstm] epoch 36 step 4860 val_loss=3.6787 val_ppl=39.59 val_bpc=5.307
+[char_lstm] epoch 37 step 4995 val_loss=3.6786 val_ppl=39.59 val_bpc=5.307
+  step 5000/5000 loss=3.3726 lr=2.00e-04 146,833 tok/s
+[char_lstm] epoch 38 step 5000 val_loss=3.6784 val_ppl=39.58 val_bpc=5.307
+[char_lstm] test: {
+  "ce_nats_per_token": 3.7118016927196047,
+  "ppl": 40.927478880320436,
+  "bpc": 5.354997894849834,
+  "n_tokens": 92416,
+  "n_chars": 92416
+}

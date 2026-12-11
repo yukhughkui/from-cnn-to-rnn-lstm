@@ -1,0 +1,52 @@
+﻿python.exe : [transformers] Model config: bos_token_id must be `None` or an integer within the vocabulary (between 0 an
+d 21127), got 50256. This may result in unexpected behavior.
+所在位置 行:15 字符: 1960
++ ... lyContinue; & "D:\DeepStudy\Anaconda\envs\torch_env\python.exe" -m sr ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([transformers] ...ected behavior.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[transformers] Model config: eos_token_id must be `None` or an integer within the vocabulary (between 0 and 21127), got
+ 50256. This may result in unexpected behavior.
+
+Loading weights:   0%|          | 0/149 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 149/149 [00:00<00:00, 22797.63it/s]
+[transformers] [1mGPT2LMHeadModel LOAD REPORT[0m from: D:\DeepStudy\Project2\longzu\models\gpt2-chinese-cluecorpussma
+ll
+Key                                     | Status     |  | 
+----------------------------------------+------------+--+-
+transformer.h.{0...11}.attn.masked_bias | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+D:\DeepStudy\Anaconda\envs\torch_env\lib\site-packages\peft\tuners\lora\layer.py:2760: UserWarning: fan_in_fan_out is s
+et to False but the target module is `Conv1D`. Setting fan_in_fan_out to True.
+  warnings.warn(
+[gpt2_lora] lora_r8: trainable=294,912 / total=102,363,648
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (16162
+94 > 1024). Running this sequence through the model will result in indexing errors
+[gpt2_lora] train chars=1,676,578 train tokens=1,616,294 tokens/char=0.964
+[gpt2_lora] chunks=6313 steps/epoch=789
+[transformers] `loss_type=None` was set in the config but it is unrecognized. Using the default loss: `ForCausalLMLoss`
+.
+  step 250/3000 loss=3.2357 lr=4.99e-04 6,919 tok/s
+  step 500/3000 loss=3.1753 lr=4.84e-04 7,781 tok/s
+  step 750/3000 loss=3.1646 lr=4.53e-04 9,164 tok/s
+[gpt2_lora] epoch 1 step 789 val_bpc=4.1420 ppl/token=19.39
+  saved -> D:\DeepStudy\Project2\longzu\checkpoints\gpt2_lora
+  step 1000/3000 loss=3.1916 lr=4.08e-04 9,879 tok/s
+  step 1250/3000 loss=3.1587 lr=3.54e-04 9,873 tok/s
+  step 1500/3000 loss=3.0689 lr=2.94e-04 9,617 tok/s
+[gpt2_lora] epoch 2 step 1578 val_bpc=4.0972 ppl/token=18.78
+  saved -> D:\DeepStudy\Project2\longzu\checkpoints\gpt2_lora
+  step 1750/3000 loss=3.3801 lr=2.32e-04 9,345 tok/s
+  step 2000/3000 loss=3.0827 lr=1.74e-04 9,275 tok/s
+  step 2250/3000 loss=3.1238 lr=1.23e-04 9,192 tok/s
+[gpt2_lora] epoch 3 step 2367 val_bpc=4.0814 ppl/token=18.57
+  saved -> D:\DeepStudy\Project2\longzu\checkpoints\gpt2_lora
+  step 2500/3000 loss=3.1185 lr=8.34e-05 9,066 tok/s
+  step 2750/3000 loss=3.1455 lr=5.86e-05 9,073 tok/s
+  step 3000/3000 loss=3.1064 lr=5.00e-05 9,095 tok/s
+[gpt2_lora] epoch 4 step 3000 val_bpc=4.0768 ppl/token=18.51
+  saved -> D:\DeepStudy\Project2\longzu\checkpoints\gpt2_lora
+[gpt2_lora] val_bpc=4.0768 test_bpc=4.0716 time=691s

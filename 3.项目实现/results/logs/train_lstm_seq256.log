@@ -1,0 +1,48 @@
+[lstm_seq256] vocab=49 params=3,447,473 train_chunks=6868 val_chunks=381
+[lstm_seq256] epoch 1 step 107 val_loss=2.5289 val_ppl=12.54 val_bpc=3.648
+[lstm_seq256] epoch 2 step 214 val_loss=2.0362 val_ppl=7.66 val_bpc=2.938
+[lstm_seq256] epoch 3 step 321 val_loss=1.7341 val_ppl=5.66 val_bpc=2.502
+[lstm_seq256] epoch 4 step 428 val_loss=1.5680 val_ppl=4.80 val_bpc=2.262
+  step 500/3500 loss=1.6030 lr=1.94e-03 84,975 tok/s
+[lstm_seq256] epoch 5 step 535 val_loss=1.4736 val_ppl=4.37 val_bpc=2.126
+[lstm_seq256] epoch 6 step 642 val_loss=1.4121 val_ppl=4.10 val_bpc=2.037
+[lstm_seq256] epoch 7 step 749 val_loss=1.3629 val_ppl=3.91 val_bpc=1.966
+[lstm_seq256] epoch 8 step 856 val_loss=1.3236 val_ppl=3.76 val_bpc=1.910
+[lstm_seq256] epoch 9 step 963 val_loss=1.2977 val_ppl=3.66 val_bpc=1.872
+  step 1000/3500 loss=1.3968 lr=1.71e-03 86,934 tok/s
+[lstm_seq256] epoch 10 step 1070 val_loss=1.2741 val_ppl=3.58 val_bpc=1.838
+[lstm_seq256] epoch 11 step 1177 val_loss=1.2552 val_ppl=3.51 val_bpc=1.811
+[lstm_seq256] epoch 12 step 1284 val_loss=1.2422 val_ppl=3.46 val_bpc=1.792
+[lstm_seq256] epoch 13 step 1391 val_loss=1.2267 val_ppl=3.41 val_bpc=1.770
+[lstm_seq256] epoch 14 step 1498 val_loss=1.2162 val_ppl=3.37 val_bpc=1.755
+  step 1500/3500 loss=1.2671 lr=1.35e-03 86,541 tok/s
+[lstm_seq256] epoch 15 step 1605 val_loss=1.2075 val_ppl=3.35 val_bpc=1.742
+[lstm_seq256] epoch 16 step 1712 val_loss=1.1991 val_ppl=3.32 val_bpc=1.730
+[lstm_seq256] epoch 17 step 1819 val_loss=1.1914 val_ppl=3.29 val_bpc=1.719
+[lstm_seq256] epoch 18 step 1926 val_loss=1.1837 val_ppl=3.27 val_bpc=1.708
+  step 2000/3500 loss=1.2498 lr=9.37e-04 87,895 tok/s
+[lstm_seq256] epoch 19 step 2033 val_loss=1.1791 val_ppl=3.25 val_bpc=1.701
+[lstm_seq256] epoch 20 step 2140 val_loss=1.1736 val_ppl=3.23 val_bpc=1.693
+[lstm_seq256] epoch 21 step 2247 val_loss=1.1713 val_ppl=3.23 val_bpc=1.690
+[lstm_seq256] epoch 22 step 2354 val_loss=1.1666 val_ppl=3.21 val_bpc=1.683
+[lstm_seq256] epoch 23 step 2461 val_loss=1.1629 val_ppl=3.20 val_bpc=1.678
+  step 2500/3500 loss=1.2035 lr=5.59e-04 89,500 tok/s
+[lstm_seq256] epoch 24 step 2568 val_loss=1.1596 val_ppl=3.19 val_bpc=1.673
+[lstm_seq256] epoch 25 step 2675 val_loss=1.1575 val_ppl=3.18 val_bpc=1.670
+[lstm_seq256] epoch 26 step 2782 val_loss=1.1547 val_ppl=3.17 val_bpc=1.666
+[lstm_seq256] epoch 27 step 2889 val_loss=1.1523 val_ppl=3.17 val_bpc=1.662
+[lstm_seq256] epoch 28 step 2996 val_loss=1.1521 val_ppl=3.16 val_bpc=1.662
+  step 3000/3500 loss=1.1925 lr=2.95e-04 99,805 tok/s
+[lstm_seq256] epoch 29 step 3103 val_loss=1.1498 val_ppl=3.16 val_bpc=1.659
+[lstm_seq256] epoch 30 step 3210 val_loss=1.1485 val_ppl=3.15 val_bpc=1.657
+[lstm_seq256] epoch 31 step 3317 val_loss=1.1474 val_ppl=3.15 val_bpc=1.655
+[lstm_seq256] epoch 32 step 3424 val_loss=1.1466 val_ppl=3.15 val_bpc=1.654
+  step 3500/3500 loss=1.1503 lr=2.00e-04 110,919 tok/s
+[lstm_seq256] epoch 33 step 3500 val_loss=1.1456 val_ppl=3.14 val_bpc=1.653
+[lstm_seq256] test: {
+  "ce_nats_per_token": 1.1935833708194923,
+  "ppl": 3.2988811674527567,
+  "bpc": 1.7219768099688144,
+  "n_tokens": 97536,
+  "n_chars": 97536
+}

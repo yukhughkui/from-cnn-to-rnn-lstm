@@ -1,0 +1,40 @@
+[word_lstm] vocab=5923 params=7,212,707 train_chunks=6078 val_chunks=344
+[word_lstm] epoch 1 step 47 val_loss=5.8148 val_ppl=335.21 val_bpc=1.922
+[word_lstm] epoch 2 step 94 val_loss=5.5034 val_ppl=245.54 val_bpc=1.819
+[word_lstm] epoch 3 step 141 val_loss=5.0870 val_ppl=161.90 val_bpc=1.681
+[word_lstm] epoch 4 step 188 val_loss=4.8383 val_ppl=126.26 val_bpc=1.599
+[word_lstm] epoch 5 step 235 val_loss=4.6519 val_ppl=104.78 val_bpc=1.538
+[word_lstm] epoch 6 step 282 val_loss=4.5367 val_ppl=93.38 val_bpc=1.500
+[word_lstm] epoch 7 step 329 val_loss=4.4526 val_ppl=85.85 val_bpc=1.472
+[word_lstm] epoch 8 step 376 val_loss=4.3802 val_ppl=79.86 val_bpc=1.448
+[word_lstm] epoch 9 step 423 val_loss=4.3353 val_ppl=76.35 val_bpc=1.433
+[word_lstm] epoch 10 step 470 val_loss=4.2890 val_ppl=72.90 val_bpc=1.418
+  step 500/1400 loss=4.3197 lr=1.54e-03 197,689 tok/s
+[word_lstm] epoch 11 step 517 val_loss=4.2533 val_ppl=70.34 val_bpc=1.406
+[word_lstm] epoch 12 step 564 val_loss=4.2277 val_ppl=68.56 val_bpc=1.397
+[word_lstm] epoch 13 step 611 val_loss=4.2079 val_ppl=67.22 val_bpc=1.391
+[word_lstm] epoch 14 step 658 val_loss=4.1894 val_ppl=65.98 val_bpc=1.385
+[word_lstm] epoch 15 step 705 val_loss=4.1752 val_ppl=65.05 val_bpc=1.380
+[word_lstm] epoch 16 step 752 val_loss=4.1593 val_ppl=64.03 val_bpc=1.375
+[word_lstm] epoch 17 step 799 val_loss=4.1457 val_ppl=63.16 val_bpc=1.370
+[word_lstm] epoch 18 step 846 val_loss=4.1389 val_ppl=62.73 val_bpc=1.368
+[word_lstm] epoch 19 step 893 val_loss=4.1293 val_ppl=62.13 val_bpc=1.365
+[word_lstm] epoch 20 step 940 val_loss=4.1251 val_ppl=61.87 val_bpc=1.364
+[word_lstm] epoch 21 step 987 val_loss=4.1203 val_ppl=61.58 val_bpc=1.362
+  step 1000/1400 loss=4.0129 lr=5.60e-04 200,189 tok/s
+[word_lstm] epoch 22 step 1034 val_loss=4.1136 val_ppl=61.17 val_bpc=1.360
+[word_lstm] epoch 23 step 1081 val_loss=4.1107 val_ppl=60.99 val_bpc=1.359
+[word_lstm] epoch 24 step 1128 val_loss=4.1054 val_ppl=60.67 val_bpc=1.357
+[word_lstm] epoch 25 step 1175 val_loss=4.1048 val_ppl=60.63 val_bpc=1.357
+[word_lstm] epoch 26 step 1222 val_loss=4.1020 val_ppl=60.46 val_bpc=1.356
+[word_lstm] epoch 27 step 1269 val_loss=4.1015 val_ppl=60.43 val_bpc=1.356
+[word_lstm] epoch 28 step 1316 val_loss=4.0990 val_ppl=60.28 val_bpc=1.355
+[word_lstm] epoch 29 step 1363 val_loss=4.0971 val_ppl=60.17 val_bpc=1.354
+[word_lstm] epoch 30 step 1400 val_loss=4.0963 val_ppl=60.12 val_bpc=1.354
+[word_lstm] test: {
+  "ce_nats_per_token": 4.3050041884005426,
+  "ppl": 74.06952568504045,
+  "bpc": 1.3753468967848674,
+  "n_tokens": 21376,
+  "n_chars": 96530
+}

@@ -1,0 +1,73 @@
+{
+  "name": "lstm_h256",
+  "config": {
+    "name": "lstm_h256",
+    "tokenizer": "char",
+    "min_freq": 3,
+    "seq_len": 128,
+    "batch_size": 128,
+    "max_steps": 3500,
+    "embed_dim": 128,
+    "hidden_size": 256,
+    "num_layers": 2,
+    "dropout": 0.25,
+    "rnn": "lstm",
+    "lr": 0.002,
+    "clip": 5.0,
+    "seed": 42,
+    "log_every": 500,
+    "keep_case": false,
+    "device": "cuda"
+  },
+  "model": {
+    "vocab_size": 49,
+    "embed_dim": 128,
+    "hidden_size": 256,
+    "num_layers": 2,
+    "dropout": 0.25,
+    "rnn_type": "lstm",
+    "tie_weights": false
+  },
+  "data": {
+    "n_chars_clean": 1961419,
+    "n_train_tokens": 1765279,
+    "n_val_tokens": 98070,
+    "n_test_tokens": 98070,
+    "vocab_size": 49,
+    "tokenizer": "char",
+    "seq_len": 128,
+    "n_train_chunks": 13684,
+    "n_val_chunks": 760,
+    "n_test_chunks": 760,
+    "train_chars": 1751552,
+    "val_chars": 97280,
+    "test_chars": 97280
+  },
+  "train": {
+    "ce_nats_per_token": 1.294144666419839,
+    "ppl": 3.6478744898290376,
+    "bpc": 1.8670560924368036,
+    "n_tokens": 1736704,
+    "n_chars": 1736704
+  },
+  "val": {
+    "ce_nats_per_token": 1.3100686123496608,
+    "ppl": 3.7064280102207365,
+    "bpc": 1.8900294902611416
+  },
+  "test": {
+    "ce_nats_per_token": 1.3512344360351562,
+    "ppl": 3.862190216019579,
+    "bpc": 1.9494192199463154,
+    "n_tokens": 97280,
+    "n_chars": 97280
+  },
+  "best_val_ce": 1.3100686123496608,
+  "best_epoch": 34,
+  "steps": 3500,
+  "epochs": 34,
+  "tokens_seen": 57344000,
+  "wall_time_sec": 76.1,
+  "params": 940465,
+  "tokens_per_sec": 753802.4
+}

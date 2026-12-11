@@ -1,0 +1,27 @@
+﻿==============================================================
+  龙族 · 字符级 LSTM 续写器
+  模型: char_lstm_best.pt  vocab=4494  params=9,611,918  设备=cuda
+  访问地址: http://127.0.0.1:7861
+  停止服务: Ctrl + C
+==============================================================
+ * Serving Flask app 'app'
+ * Debug mode: off
+python.exe : WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI ser
+ver instead.
+所在位置 行:15 字符: 1786
++ ... M = 'dumb'; & "D:\DeepStudy\Anaconda\envs\torch_env\python.exe" -m sr ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING: This i...server instead.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ * Running on http://127.0.0.1:7861
+Press CTRL+C to quit
+127.0.0.1 - - [11/Dec/2026 17:52:16] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 17:52:16] "GET /api/info HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 17:52:16] "GET /api/info HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 17:52:16] "GET /api/info HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 17:52:17] "POST /api/generate HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 17:52:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 17:52:33] "GET /api/info HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 17:52:33] "GET /@vite/client HTTP/1.1" 404 -
+127.0.0.1 - - [11/Dec/2026 17:52:59] "POST /api/generate HTTP/1.1" 200 -

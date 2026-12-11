@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>龙族 · 字符级 LSTM 续写器</title>
+<style>
+  :root {
+    --bg: #f6f4f1;
+    --panel: #ffffff;
+    --ink: #23201d;
+    --muted: #7a726b;
+    --line: #e6e0d8;
+    --accent: #a52a2a;
+    --accent-soft: #f3e3e1;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.7;
+  }
+  header {
+    padding: 28px 24px 16px; text-align: center;
+    border-bottom: 1px solid var(--line);
+    background: linear-gradient(180deg, #fffdfb, var(--bg));
+  }
+  header h1 { margin: 0; font-size: 26px; letter-spacing: 2px; }
+  header h1 span { color: var(--accent); }
+  header p { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+  main { max-width: 1040px; margin: 0 auto; padding: 22px 20px 60px; display: grid;
+         grid-template-columns: 360px 1fr; gap: 20px; }
+  @media (max-width: 880px) { main { grid-template-columns: 1fr; } }
+  .panel {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 18px; box-shadow: 0 2px 10px rgba(60, 40, 20, .04);
+  }
+  .panel h2 { margin: 0 0 12px; font-size: 15px; font-weight: 600; letter-spacing: 1px; }
+  label { display: block; font-size: 13px; color: var(--muted); margin: 14px 0 6px; }
+  label:first-of-type { margin-top: 0; }
+  textarea {
+    width: 100%; min-height: 76px; resize: vertical; padding: 10px 12px;
+    border: 1px solid var(--line); border-radius: 8px; font: inherit; font-size: 14px;
+    background: #fdfcfa; color: var(--ink);
+  }
+  textarea:focus, input:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .chip {
+    border: 1px solid var(--line); background: #faf8f5; color: var(--muted);
+    border-radius: 999px; padding: 3px 10px; font-size: 12px; cursor: pointer;
+  }
+  .chip:hover { border-color: var(--accent); color: var(--accent); }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .val { font-variant-numeric: tabular-nums; color: var(--accent); font-size: 13px; }
+  input[type="range"] { width: 100%; accent-color: var(--accent); margin: 2px 0 0; }
+  button#go {
+    width: 100%; margin-top: 20px; padding: 12px; font-size: 15px; font-weight: 600;
+    color: #fff; background: var(--accent); border: none; border-radius: 9px; cursor: pointer;
+    letter-spacing: 1px; transition: filter .15s;
+  }
+  button#go:hover { filter: brightness(1.08); }
+  button#go:disabled { background: #c9a6a3; cursor: not-allowed; }
+  .hint { margin-top: 10px; font-size: 12px; color: var(--muted); text-align: center; }
+  #status { min-height: 22px; font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+  #status.err { color: #b3261e; }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent);
+    border-radius: 10px; padding: 14px 16px; margin-bottom: 14px;
+  }
+  .card .meta { display: flex; justify-content: space-between; font-size: 12px;
+                color: var(--muted); margin-bottom: 8px; }
+  .card .text { white-space: pre-wrap; word-break: break-word; font-size: 15px;
+                font-family: "Songti SC", "SimSun", "Microsoft YaHei", serif; }
+  .empty { color: var(--muted); font-size: 13px; padding: 30px 6px; text-align: center; }
+  footer { max-width: 1040px; margin: 0 auto; padding: 0 20px 40px; }
+  footer .panel { font-size: 12.5px; color: var(--muted); display: grid;
+                  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px 18px; }
+  footer b { color: var(--ink); font-weight: 600; }
+  .spin {
+    display: inline-block; width: 12px; height: 12px; border: 2px solid var(--accent-soft);
+    border-top-color: var(--accent); border-radius: 50%; animation: r .8s linear infinite;
+    vertical-align: -2px; margin-right: 6px;
+  }
+  @keyframes r { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>龙族 · <span>字符级 LSTM</span> 续写器</h1>
+  <p>在下面输入一个开头，模型会逐字续写中文段落（本地推理，不上传任何内容）</p>
+</header>
+
+<main>
+  <section class="panel">
+    <h2>生成设置</h2>
+
+    <label for="prime">开头（prime）</label>
+    <textarea id="prime" maxlength="120" placeholder="例如：路明非">路明非</textarea>
+    <div class="chips" id="chips">
+      <button class="chip" type="button">路明非</button>
+      <button class="chip" type="button">“哥哥”</button>
+      <button class="chip" type="button">雨夜里的高架路上</button>
+      <button class="chip" type="button">他站在东京的街头</button>
+    </div>
+
+    <div class="row"><label for="temp">temperature（随机性）</label><span class="val" id="tempVal">0.80</span></div>
+    <input id="temp" type="range" min="0.1" max="1.5" step="0.05" value="0.8" />
+
+    <div class="row"><label for="length">续写长度（字符）</label><span class="val" id="lenVal">300</span></div>
+    <input id="length" type="range" min="50" max="600" step="10" value="300" />
+
+    <div class="row"><label for="num">生成段数</label><span class="val" id="numVal">3</span></div>
+    <input id="num" type="range" min="1" max="5" step="1" value="3" />
+
+    <div class="row"><label for="topk">top-k（0 = 不截断）</label><span class="val" id="topkVal">50</span></div>
+    <input id="topk" type="range" min="0" max="200" step="10" value="50" />
+
+    <button id="go" type="button">开始续写</button>
+    <div class="hint">Ctrl + Enter 也可以直接生成</div>
+  </section>
+
+  <section>
+    <div id="status"></div>
+    <div id="results"><div class="empty">续写结果会显示在这里</div></div>
+  </section>
+</main>
+
+<footer>
+  <div class="panel" id="info"><span>正在读取模型信息…</span></div>
+</footer>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const els = {
+  prime: $("prime"), temp: $("temp"), length: $("length"), num: $("num"), topk: $("topk"),
+  tempVal: $("tempVal"), lenVal: $("lenVal"), numVal: $("numVal"), topkVal: $("topkVal"),
+  go: $("go"), status: $("status"), results: $("results"), info: $("info"),
+};
+
+function syncLabels() {
+  els.tempVal.textContent = Number(els.temp.value).toFixed(2);
+  els.lenVal.textContent = els.length.value;
+  els.numVal.textContent = els.num.value;
+  els.topkVal.textContent = els.topk.value;
+}
+[els.temp, els.length, els.num, els.topk].forEach((el) => el.addEventListener("input", syncLabels));
+syncLabels();
+
+document.querySelectorAll("#chips .chip").forEach((btn) => {
+  btn.addEventListener("click", () => { els.prime.value = btn.textContent; els.prime.focus(); });
+});
+
+function setStatus(text, isError = false) {
+  els.status.className = isError ? "err" : "";
+  els.status.innerHTML = text;
+}
+
+function renderSamples(data) {
+  const box = document.createElement("div");
+  data.samples.forEach((s, i) => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const meta = document.createElement("div");
+    meta.className = "meta";
+    const left = document.createElement("span");
+    left.textContent = `第 ${i + 1} 段`;
+    const right = document.createElement("span");
+    right.textContent = `${s.text.length} 字符 · seed ${s.seed}`;
+    meta.append(left, right);
+
+    const text = document.createElement("div");
+    text.className = "text";
+    text.textContent = s.text;
+
+    card.append(meta, text);
+    box.append(card);
+  });
+  els.results.replaceChildren(box);
+}
+
+async function generate() {
+  const prime = els.prime.value.trim();
+  if (!prime) { setStatus("请先输入开头(prime)", true); els.prime.focus(); return; }
+  els.go.disabled = true;
+  setStatus('<span class="spin"></span>正在续写…');
+  try {
+    const resp = await fetch("/api/generate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        prime,
+        temperature: Number(els.temp.value),
+        length: Number(els.length.value),
+        num: Number(els.num.value),
+        top_k: Number(els.topk.value),
+      }),
+    });
+    const data = await resp.json();
+    if (!resp.ok) throw new Error(data.error || "生成失败");
+    renderSamples(data);
+    setStatus(`完成：${data.samples.length} 段，用时 ${data.elapsed_sec}s（temperature=${data.settings.temperature}, top_k=${data.settings.top_k}）`);
+  } catch (err) {
+    setStatus(`出错了：${err.message}`, true);
+  } finally {
+    els.go.disabled = false;
+  }
+}
+
+els.go.addEventListener("click", generate);
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey && e.key === "Enter") generate();
+});
+
+fetch("/api/info").then((r) => r.json()).then((m) => {
+  const val = m.val || {}, test = m.test || {};
+  const items = [
+    ["Checkpoint", m.checkpoint],
+    ["结构", `Embedding(${m.embed_dim}) + ${m.num_layers}×LSTM(${m.hidden_size}) + FC`],
+    ["参数量", m.params?.toLocaleString()],
+    ["词表", m.vocab_size],
+    ["验证 bpc", val.bpc ? val.bpc.toFixed(3) : "-"],
+    ["测试 bpc", test.bpc ? test.bpc.toFixed(3) : "-"],
+    ["训练语料", m.train_chars ? `${m.train_chars.toLocaleString()} 字符` : "-"],
+    ["推理设备", m.device],
+  ];
+  const frag = document.createDocumentFragment();
+  items.forEach(([k, v]) => {
+    const span = document.createElement("span");
+    span.innerHTML = `<b>${k}</b>：${v ?? "-"}`;
+    frag.append(span);
+  });
+  els.info.replaceChildren(frag);
+}).catch(() => { els.info.textContent = "模型信息读取失败（不影响生成）"; });
+</script>
+</body>
+</html>
